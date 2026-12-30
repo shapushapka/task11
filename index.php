@@ -90,11 +90,15 @@ function outDivForm($content)
         nav a.selected { background: #1e3a5f; color: #fff; font-weight: bold; }
         main { flex: 1; min-width: 0; padding: 16px; overflow-x: auto; }
 
-        /* общий вид для обоих типов вёрстки */
+        /* табличная вёрстка: сплошная таблица с общими границами */
         table.tt { border-collapse: collapse; }
-        div.tt { display: flex; }
-        .cell { padding: 4px; vertical-align: top; }
-        .col { width: 100px; border: 1px solid #1e3a5f; padding: 8px 6px; line-height: 1.7; white-space: nowrap; text-align: center; }
+        table.tt .cell { border: 2px solid #000; padding: 0; vertical-align: top; }
+
+        /* блочная вёрстка: отдельные цветные карточки */
+        div.tt { display: flex; flex-wrap: wrap; gap: 16px; }
+        div.tt .col { background: #fff3cd; border: 2px dashed #e08e00; border-radius: 16px; }
+
+        .col { width: 100px; padding: 8px 6px; line-height: 1.7; white-space: nowrap; text-align: center; }
         .col a { color: #0b57d0; }
         .single .col { width: 220px; font-size: 28px; }
     </style>
