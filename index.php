@@ -36,26 +36,34 @@ function outNumAsLink($x)
     return (string)$x;
 }
 
-// Выводит столбец таблицы умножения на $n
+// Возвращает один пример, например 2×3=6
+function outExample($n, $i)
+{
+    return outNumAsLink($n) . '×' . outNumAsLink($i) . '=' . outNumAsLink($n * $i);
+}
+
+// Выводит столбец таблицы умножения на $n (для блочной вёрстки)
 function outRow($n)
 {
     for ($i = 2; $i <= 9; $i++) {
-        echo outNumAsLink($n) . '×' . outNumAsLink($i) . '=' . outNumAsLink($n * $i) . '<br>';
+        echo outExample($n, $i) . '<br>';
     }
 }
 
-// Табличная вёрстка
+// Табличная вёрстка: каждый пример в своей ячейке
 function outTableForm($content)
 {
     $from = $content === null ? 2 : $content;
     $to   = $content === null ? 9 : $content;
-    echo '<table class="tt"><tr>';
-    for ($n = $from; $n <= $to; $n++) {
-        echo '<td class="cell"><div class="col">';
-        outRow($n);
-        echo '</div></td>';
+    echo '<table class="tt">';
+    for ($i = 2; $i <= 9; $i++) {          // строки
+        echo '<tr>';
+        for ($n = $from; $n <= $to; $n++) { // столбцы
+            echo '<td>' . outExample($n, $i) . '</td>';
+        }
+        echo '</tr>';
     }
-    echo '</tr></table>';
+    echo '</table>';
 }
 
 // Блочная вёрстка
@@ -90,17 +98,18 @@ function outDivForm($content)
         nav a.selected { background: #1e3a5f; color: #fff; font-weight: bold; }
         main { flex: 1; min-width: 0; padding: 16px; overflow-x: auto; }
 
-        /* табличная вёрстка: сплошная таблица с общими границами */
+        /* табличная вёрстка: таблица с ячейками */
         table.tt { border-collapse: collapse; }
-        table.tt .cell { border: 2px solid #000; padding: 0; vertical-align: top; }
+        table.tt td { border: 1px solid #000; padding: 8px 10px; text-align: center; white-space: nowrap; }
 
-        /* блочная вёрстка: отдельные цветные карточки */
+        /* блочная вёрстка: отдельные блоки */
         div.tt { display: flex; flex-wrap: wrap; gap: 16px; }
-        div.tt .col { background: #fff3cd; border: 2px dashed #e08e00; border-radius: 16px; }
-
-        .col { width: 100px; padding: 8px 6px; line-height: 1.7; white-space: nowrap; text-align: center; }
+        .col { width: 100px; padding: 8px 6px; line-height: 1.7; white-space: nowrap; text-align: center;
+               background: #fff3cd; border: 2px solid #e08e00; border-radius: 16px; }
+        table.tt a { color: #0b57d0; }
         .col a { color: #0b57d0; }
         .single .col { width: 220px; font-size: 28px; }
+        .single table.tt td { width: 220px; font-size: 28px; }
     </style>
 </head>
 <body>
